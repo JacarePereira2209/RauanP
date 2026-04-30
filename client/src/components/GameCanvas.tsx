@@ -4364,7 +4364,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Pizzaria / Mercearia - top left */}
-            <div className="absolute top-[42%] left-[14%] flex flex-col items-center gap-2">
+            <div className="absolute top-[34%] left-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-pizzaria"
