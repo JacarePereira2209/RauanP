@@ -4370,7 +4370,7 @@ export default function GameCanvas() {
                 data-testid="button-world2-pizzaria"
                 className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
               >
-                🔒 PIZZARIA
+                🔒 FESTA DO ISACC
               </button>
             </div>
 
@@ -4403,7 +4403,7 @@ export default function GameCanvas() {
                 data-testid="button-world2-posto"
                 className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
               >
-                🔒 POSTO
+                🔒 AMOR DE POSTO
               </button>
             </div>
 
@@ -4414,7 +4414,7 @@ export default function GameCanvas() {
                 data-testid="button-world2-ponto"
                 className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
               >
-                🔒 PONTO
+                🔒 FAZENDINHA
               </button>
             </div>
           </div>
