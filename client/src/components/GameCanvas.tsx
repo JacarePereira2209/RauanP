@@ -68,6 +68,7 @@ import bassShotSoundSrc from "@assets/slap_bass-90288_1769738779319.mp3";
 import laserShotSoundSrc from "@assets/roblox-laser-gun_1769739126230.mp3";
 import defaultShotSoundSrc from "@assets/064-laser-thum_hYpSdXS_1769739903541.mp3";
 import cheerSoundSrc from "@assets/cheer_1777503867368.wav";
+import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_1777513445848.png";
 import canoSoundSrc from "@assets/fart-with-reverb_1769740335412.mp3";
 import energyCollectSoundSrc from "@assets/sabor-energetico_wa8hCOk_(mp3cut.net)_1769740647132.mp3";
 import breadCollectSoundSrc from "@assets/lula-a-gente-gosta-de-pao-com-mortadela_(mp3cut.net)_1769740860787.mp3";
@@ -127,7 +128,7 @@ const bossLoadingImages = [bossLoading1, bossLoading2, bossLoading3, bossLoading
 import bossCutsceneVideoSrc from "@assets/0421(1)_1777130421793.mp4";
 import bossCutsceneMusicSrc from "@assets/Burrones_emo-_2_-_2__1777131138342.mp3";
 
-type GameState = 'INTRO' | 'MENU' | 'MAP' | 'PLAYING' | 'PAUSED' | 'GAMEOVER' | 'BOSS_FIGHT' | 'BOSS_LOADING' | 'BOSS_CUTSCENE' | 'BOSS_EXIT_LOADING' | 'BOSS_VICTORY_BLACK1' | 'BOSS_VICTORY_VIDEO' | 'BOSS_VICTORY_BLACK2' | 'BOSS_VICTORY_LOADING';
+type GameState = 'INTRO' | 'MENU' | 'MAP' | 'WORLD2_PREVIEW' | 'PLAYING' | 'PAUSED' | 'GAMEOVER' | 'BOSS_FIGHT' | 'BOSS_LOADING' | 'BOSS_CUTSCENE' | 'BOSS_EXIT_LOADING' | 'BOSS_VICTORY_BLACK1' | 'BOSS_VICTORY_VIDEO' | 'BOSS_VICTORY_BLACK2' | 'BOSS_VICTORY_LOADING';
 type Level = 'PARA' | 'PARAIBA' | 'HILDEGARD' | 'ESTICA_VEIA' | 'CASA_DO_GRILO';
 
 const LEVEL_ORDER: Level[] = ['PARA', 'PARAIBA', 'HILDEGARD', 'ESTICA_VEIA', 'CASA_DO_GRILO'];
@@ -4058,6 +4059,18 @@ export default function GameCanvas() {
                 </div>
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CRÉDITOS</span>
               </button>
+
+              {/* World 2 Preview */}
+              <button
+                data-testid="button-world2-preview"
+                onClick={() => setGameState('WORLD2_PREVIEW')}
+                className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
+              >
+                <div className="w-20 h-20 rounded-2xl bg-purple-600/90 border-4 border-purple-300 shadow-[0_6px_0_rgba(88,28,135,0.9)] group-hover:shadow-[0_3px_0_rgba(88,28,135,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
+                  <span className="text-4xl">🗺️</span>
+                </div>
+                <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">PRÉVIA MUNDO 2</span>
+              </button>
             </div>
           </div>
 
@@ -4328,6 +4341,28 @@ export default function GameCanvas() {
               </div>
             </div>
           )}
+        </div>
+      )}
+
+      {/* WORLD 2 PREVIEW OVERLAY */}
+      {gameState === 'WORLD2_PREVIEW' && (
+        <div className="absolute inset-0 bg-black z-[50] animate-in fade-in duration-300" data-testid="overlay-world2-preview">
+          {/* Back to Menu Button */}
+          <button
+            data-testid="button-back-world2"
+            onClick={() => setGameState('MENU')}
+            className="absolute top-8 left-8 z-[1000] bg-red-600 hover:bg-red-500 text-white font-display text-3xl px-8 py-5 rounded-full border-4 border-red-900 shadow-[0_8px_0_rgb(127,29,29),0_0_30px_rgba(220,38,38,0.6)] hover:shadow-[0_4px_0_rgb(127,29,29),0_0_50px_rgba(220,38,38,0.8)] hover:translate-y-[4px] transition-all duration-150 uppercase tracking-widest"
+          >
+            ← VOLTAR
+          </button>
+
+          <div className="relative w-full h-full overflow-hidden flex items-center justify-center">
+            <img src={world2MapImgSrc} alt="Mundo 2 Preview" className="w-full h-full object-contain" data-testid="img-world2-map" />
+            <div className="absolute top-8 left-1/2 -translate-x-1/2 bg-purple-950/95 border-4 border-purple-400 rounded-2xl px-10 py-4 shadow-[0_0_30px_rgba(168,85,247,0.7)]">
+              <div className="text-purple-200 font-display text-2xl uppercase tracking-widest text-center">Em breve</div>
+              <div className="text-white font-display text-4xl text-center mt-1">MUNDO 2</div>
+            </div>
+          </div>
         </div>
       )}
 
