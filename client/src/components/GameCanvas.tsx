@@ -4375,7 +4375,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Desajustados Kare - top right */}
-            <div className="absolute top-[34%] right-[14%] flex flex-col items-center gap-2">
+            <div className="absolute top-[28%] right-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-kare"
