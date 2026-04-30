@@ -69,6 +69,10 @@ import laserShotSoundSrc from "@assets/roblox-laser-gun_1769739126230.mp3";
 import defaultShotSoundSrc from "@assets/064-laser-thum_hYpSdXS_1769739903541.mp3";
 import cheerSoundSrc from "@assets/cheer_1777503867368.wav";
 import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_1777513445848.png";
+import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_1777518614601.png";
+import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
+import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
+import postoMusicSrc from "@assets/Esqueletinho_Lucão_1777518606413.mp3";
 import canoSoundSrc from "@assets/fart-with-reverb_1769740335412.mp3";
 import energyCollectSoundSrc from "@assets/sabor-energetico_wa8hCOk_(mp3cut.net)_1769740647132.mp3";
 import breadCollectSoundSrc from "@assets/lula-a-gente-gosta-de-pao-com-mortadela_(mp3cut.net)_1769740860787.mp3";
@@ -129,7 +133,7 @@ import bossCutsceneVideoSrc from "@assets/0421(1)_1777130421793.mp4";
 import bossCutsceneMusicSrc from "@assets/Burrones_emo-_2_-_2__1777131138342.mp3";
 
 type GameState = 'INTRO' | 'MENU' | 'MAP' | 'WORLD2_PREVIEW' | 'PLAYING' | 'PAUSED' | 'GAMEOVER' | 'BOSS_FIGHT' | 'BOSS_LOADING' | 'BOSS_CUTSCENE' | 'BOSS_EXIT_LOADING' | 'BOSS_VICTORY_BLACK1' | 'BOSS_VICTORY_VIDEO' | 'BOSS_VICTORY_BLACK2' | 'BOSS_VICTORY_LOADING';
-type Level = 'PARA' | 'PARAIBA' | 'HILDEGARD' | 'ESTICA_VEIA' | 'CASA_DO_GRILO';
+type Level = 'PARA' | 'PARAIBA' | 'HILDEGARD' | 'ESTICA_VEIA' | 'CASA_DO_GRILO' | 'AMOR_DE_POSTO';
 
 const LEVEL_ORDER: Level[] = ['PARA', 'PARAIBA', 'HILDEGARD', 'ESTICA_VEIA', 'CASA_DO_GRILO'];
 
@@ -139,6 +143,7 @@ const LEVEL_GOALS: Record<Level, number> = {
   HILDEGARD: 3000,
   CASA_DO_GRILO: 3500,
   ESTICA_VEIA: 4500,
+  AMOR_DE_POSTO: 2500,
 };
 
 const LEVEL_NEXT: Partial<Record<Level, Level>> = {
@@ -154,6 +159,7 @@ const LEVEL_LABELS: Record<Level, string> = {
   HILDEGARD: 'HILDEGARD',
   ESTICA_VEIA: 'ESTICA VÉIA',
   CASA_DO_GRILO: 'CASA DO GRILO',
+  AMOR_DE_POSTO: 'AMOR DE POSTO',
 };
 
 const PROGRESS_STORAGE_KEY = 'sotoboss_progress_v1';
@@ -533,6 +539,8 @@ export default function GameCanvas() {
   const esticaVeiaNightBgRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaStartTimeRef = useRef<number>(0);
   const esticaVeiaIsNightRef = useRef<boolean>(false);
+  const postoStartTimeRef = useRef<number>(0);
+  const postoIsNightRef = useRef<boolean>(false);
   const esticaVeiaEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaCharNightRef = useRef<HTMLImageElement>(new Image());
   const repolhoFishImgRef = useRef<HTMLImageElement>(new Image());
@@ -561,6 +569,9 @@ export default function GameCanvas() {
   const griloRedRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaBgRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaEnemyRef = useRef<HTMLImageElement>(new Image());
+  const postoBgRef = useRef<HTMLImageElement>(new Image());
+  const postoEnemyRef = useRef<HTMLImageElement>(new Image());
+  const postoEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const menuBgRef = useRef<HTMLImageElement>(new Image());
   const playBtnRef = useRef<HTMLImageElement>(new Image());
   const titleRef = useRef<HTMLImageElement>(new Image());
@@ -847,6 +858,7 @@ export default function GameCanvas() {
       if (currentLevel === 'HILDEGARD') musicSrc = "/assets/hildegard_music.mp3";
       if (currentLevel === 'ESTICA_VEIA') musicSrc = "/assets/estica_veia_music.mpeg";
       if (currentLevel === 'CASA_DO_GRILO') musicSrc = griloMusicSrc;
+      if (currentLevel === 'AMOR_DE_POSTO') musicSrc = postoMusicSrc;
 
       const next = new Audio(musicSrc);
       next.loop = true;
@@ -871,7 +883,7 @@ export default function GameCanvas() {
     number6BoostRef.current.src = number6BoostImgSrc;
 
     let loadedCount = 0;
-    const totalAssets = 27 + 1 + 18 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 1 + 2; // added troll popups count properly + 1 for trollItemImgSrc + 1 for bread text + 9 more powerup texts + 1 for paperBall + 1 for paraNightBg + 1 for repolhoFishImg + 1 for esticaVeiaNightBg + 2 for estica veia night enemy/char
+    const totalAssets = 27 + 1 + 18 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 1 + 2 + 3; // added troll popups count properly + 1 for trollItemImgSrc + 1 for bread text + 9 more powerup texts + 1 for paperBall + 1 for paraNightBg + 1 for repolhoFishImg + 1 for esticaVeiaNightBg + 2 for estica veia night enemy/char + 3 for posto bg/day enemy/night enemy
 
     const onLoad = () => {
       loadedCount++;
@@ -926,6 +938,12 @@ export default function GameCanvas() {
     paraNightBgRef.current.onload = onLoad;
     esticaVeiaNightBgRef.current.src = esticaVeiaNightBgSrc;
     esticaVeiaNightBgRef.current.onload = onLoad;
+    postoBgRef.current.src = postoBgImgSrc;
+    postoBgRef.current.onload = onLoad;
+    postoEnemyRef.current.src = postoEnemyImgSrc;
+    postoEnemyRef.current.onload = onLoad;
+    postoEnemyNightRef.current.src = postoEnemyNightImgSrc;
+    postoEnemyNightRef.current.onload = onLoad;
     esticaVeiaEnemyNightRef.current.src = esticaVeiaEnemyNightImgSrc;
     esticaVeiaEnemyNightRef.current.onload = onLoad;
     esticaVeiaCharNightRef.current.src = esticaVeiaCharNightImgSrc;
@@ -1356,6 +1374,7 @@ export default function GameCanvas() {
         if (currentLevel === 'HILDEGARD') bgImg = hildegardBgRef.current;
         if (currentLevel === 'ESTICA_VEIA') bgImg = esticaVeiaBgRef.current;
         if (currentLevel === 'CASA_DO_GRILO') bgImg = griloBgRef.current;
+        if (currentLevel === 'AMOR_DE_POSTO') bgImg = postoBgRef.current;
 
         if (currentLevel === 'PARA') {
           if (paraStartTimeRef.current === 0) paraStartTimeRef.current = timestamp;
@@ -1399,9 +1418,26 @@ export default function GameCanvas() {
             ctx.drawImage(otherImg, 0, 0, canvas.width, canvas.height);
             ctx.restore();
           }
+        } else if (currentLevel === 'AMOR_DE_POSTO') {
+          paraStartTimeRef.current = 0;
+          esticaVeiaStartTimeRef.current = 0;
+          if (postoStartTimeRef.current === 0) postoStartTimeRef.current = timestamp;
+          const elapsed = timestamp - postoStartTimeRef.current;
+          const minuteMs = 60000;
+          const minute = Math.floor(elapsed / minuteMs);
+          const isNight = minute % 2 === 1;
+          postoIsNightRef.current = isNight;
+          ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
+          if (isNight) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(0,0,30,0.45)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.restore();
+          }
         } else {
           paraStartTimeRef.current = 0;
           esticaVeiaStartTimeRef.current = 0;
+          postoStartTimeRef.current = 0;
           ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
         }
 
@@ -2346,7 +2382,7 @@ export default function GameCanvas() {
             direction: spawnRight ? -1 : 1,
             type: type,
             active: true,
-            isNight: currentLevel === 'ESTICA_VEIA' ? esticaVeiaIsNightRef.current : undefined,
+            isNight: currentLevel === 'ESTICA_VEIA' ? esticaVeiaIsNightRef.current : currentLevel === 'AMOR_DE_POSTO' ? postoIsNightRef.current : undefined,
             canShoot: currentLevel === 'ESTICA_VEIA' && esticaVeiaIsNightRef.current && Math.random() < 0.4,
             lastShot: timestamp,
           });
@@ -3206,6 +3242,7 @@ export default function GameCanvas() {
         const isParaiba = currentLevel === 'PARAIBA';
         const isHildegard = currentLevel === 'HILDEGARD';
         const isEsticaVeia = currentLevel === 'ESTICA_VEIA';
+        const isPosto = currentLevel === 'AMOR_DE_POSTO';
 
         const scaledWidth = e.width * lucaoEnemyScale;
         const scaledHeight = e.height * lucaoEnemyScale;
@@ -3219,7 +3256,8 @@ export default function GameCanvas() {
              if (isParaiba) eImg = beachEnemyRef.current;
              if (isHildegard) eImg = hildegardEnemyRef.current;
              if (isEsticaVeia) eImg = e.isNight ? esticaVeiaEnemyNightRef.current : esticaVeiaEnemyRef.current;
-             
+             if (isPosto) eImg = e.isNight ? postoEnemyNightRef.current : postoEnemyRef.current;
+
              if (isGrilo) {
                eImg = griloNormalRef.current;
                if (e.type === 'BLUE') eImg = griloBlueRef.current;
@@ -3234,6 +3272,7 @@ export default function GameCanvas() {
              if (isParaiba) eImg = beachEnemyRef.current;
              if (isHildegard) eImg = hildegardEnemyRef.current;
              if (isEsticaVeia) eImg = e.isNight ? esticaVeiaEnemyNightRef.current : esticaVeiaEnemyRef.current;
+             if (isPosto) eImg = e.isNight ? postoEnemyNightRef.current : postoEnemyRef.current;
 
              if (isGrilo) {
                if (e.type === 'NORMAL') eImg = griloNormalRef.current;
@@ -3787,6 +3826,7 @@ export default function GameCanvas() {
     goalReachedRef.current = false;
     paraStartTimeRef.current = 0;
     esticaVeiaStartTimeRef.current = 0;
+    postoStartTimeRef.current = 0;
     repolhoActivatedAtRef.current = 0;
     repolhoCooldownUntilRef.current = 0;
     lastRepolhoShotRef.current = 0;
@@ -4399,11 +4439,11 @@ export default function GameCanvas() {
             {/* Posto de gasolina - bottom left */}
             <div className="absolute bottom-[12%] left-[14%] flex flex-col items-center gap-2">
               <button
-                disabled
+                onClick={() => startLevelWithGoal('AMOR_DE_POSTO', LEVEL_GOALS['AMOR_DE_POSTO'])}
                 data-testid="button-world2-posto"
-                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
+                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-600 hover:bg-purple-500 text-white border-purple-950 shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.6)] hover:shadow-[0_4px_0_rgb(59,7,100),0_0_50px_rgba(168,85,247,0.9)] hover:translate-y-[4px] transition-all duration-150"
               >
-                🔒 AMOR DE POSTO
+                AMOR DE POSTO
               </button>
             </div>
 
