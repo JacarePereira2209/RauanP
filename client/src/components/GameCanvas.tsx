@@ -4364,7 +4364,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Pizzaria / Mercearia - top left */}
-            <div className="absolute top-[22%] left-[14%] flex flex-col items-center gap-2">
+            <div className="absolute top-[42%] left-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-pizzaria"
@@ -4375,7 +4375,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Desajustados Kare - top right */}
-            <div className="absolute top-[22%] right-[14%] flex flex-col items-center gap-2">
+            <div className="absolute top-[42%] right-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-kare"
@@ -4386,7 +4386,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Belvedere - center */}
-            <div className="absolute top-[44%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+            <div className="absolute top-[62%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-belvedere"
@@ -4397,7 +4397,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Posto de gasolina - bottom left */}
-            <div className="absolute bottom-[18%] left-[14%] flex flex-col items-center gap-2">
+            <div className="absolute bottom-[4%] left-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-posto"
@@ -4408,7 +4408,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Ponto de ônibus - bottom right */}
-            <div className="absolute bottom-[18%] right-[14%] flex flex-col items-center gap-2">
+            <div className="absolute bottom-[4%] right-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-ponto"
