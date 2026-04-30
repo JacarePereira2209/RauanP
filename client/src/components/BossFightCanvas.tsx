@@ -1344,7 +1344,7 @@ export default function BossFightCanvas({ onComplete, onBack, paused = false }: 
       const st = stateRef.current;
       const canvas = canvasRef.current;
       if (!canvas) { rafRef.current = requestAnimationFrame(loop); return; }
-      const ctx = canvas.getContext('2d')!;
+      const ctx = canvas.getContext('2d', { alpha: false })!;
 
       if (pausedRef.current) {
         if (imgsRef.current) render(ctx, st, imgsRef.current, jacareCacheRef.current);

@@ -271,6 +271,8 @@ export default function GameCanvas() {
   const [currentLevel, setCurrentLevel] = useState<Level>('PARA');
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(5);
+  const pendingScoreDelta = useRef(0);
+  const lastScoreFlush = useRef(0);
   const [scale, setScale] = useState(1);
   const gameWidth = 1920;
   const gameHeight = 1080;
@@ -1292,7 +1294,7 @@ export default function GameCanvas() {
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
 
     if (gameState === 'PLAYING' && !requestRef.current) {
@@ -1333,6 +1335,14 @@ export default function GameCanvas() {
         if (esticaVeiaAnim.current) esticaVeiaAnim.current.lastSpawnTime = now;
         requestRef.current = requestAnimationFrame(loop);
         return;
+      }
+
+      // Flush throttled score updates (batched ~150ms) to avoid React re-rendering on every kill
+      if (pendingScoreDelta.current !== 0 && timestamp - lastScoreFlush.current > 150) {
+        const delta = pendingScoreDelta.current;
+        pendingScoreDelta.current = 0;
+        lastScoreFlush.current = timestamp;
+        setScore(prev => prev + delta);
       }
 
       // Clear Screen
@@ -2885,7 +2895,7 @@ export default function GameCanvas() {
             const num6Mult = number6ActiveRef.current ? 6 : 1;
             const nightMult = e.isNight ? 3 : 1;
             const multiplier = Math.max(gasMult, num6Mult, nightMult, lucaoScoreMultiplier);
-            setScore(prev => prev + (e.type === 'PURPLE' ? 50 : e.type === 'RED' ? 30 : e.type === 'BLUE' ? 20 : 10) * multiplier);
+            pendingScoreDelta.current += (e.type === 'PURPLE' ? 50 : e.type === 'RED' ? 30 : e.type === 'BLUE' ? 20 : 10) * multiplier;
             
             // Fire Explosion Effect (Combustível88) - Area damage
             if (b.type === 'FIRE_BULLET' && gasolineActiveRef.current) {
@@ -2916,7 +2926,7 @@ export default function GameCanvas() {
                   nearbyEnemy.active = false;
                   const nbNightMult = nearbyEnemy.isNight ? 3 : 1;
                   const nbMult = Math.max(gasMult, num6Mult, nbNightMult, lucaoScoreMultiplier);
-                  setScore(prev => prev + (nearbyEnemy.type === 'PURPLE' ? 50 : nearbyEnemy.type === 'RED' ? 30 : nearbyEnemy.type === 'BLUE' ? 20 : 10) * nbMult);
+                  pendingScoreDelta.current += (nearbyEnemy.type === 'PURPLE' ? 50 : nearbyEnemy.type === 'RED' ? 30 : nearbyEnemy.type === 'BLUE' ? 20 : 10) * nbMult;
                 }
               });
             }
@@ -3107,7 +3117,7 @@ export default function GameCanvas() {
             const rainMult = number6ActiveRef.current ? 6 : 1;
             const nightMult = e.isNight ? 3 : 1;
             const finalMult = Math.max(rainMult, nightMult, lucaoScoreMultiplier);
-            setScore(prev => prev + (e.type === 'PURPLE' ? 50 : e.type === 'RED' ? 30 : e.type === 'BLUE' ? 20 : 10) * finalMult);
+            pendingScoreDelta.current += (e.type === 'PURPLE' ? 50 : e.type === 'RED' ? 30 : e.type === 'BLUE' ? 20 : 10) * finalMult;
           }
         });
       });
@@ -3718,6 +3728,8 @@ export default function GameCanvas() {
       clearPowerups();
       setLives(5);
       setScore(0);
+      pendingScoreDelta.current = 0;
+      lastScoreFlush.current = 0;
       enemies.current = [];
       bullets.current = [];
       items.current = [];
@@ -3763,6 +3775,8 @@ export default function GameCanvas() {
     paperPlanes.current = [];
     musicalNotes.current = [];
     visualExplosions.current = [];
+    pendingScoreDelta.current = 0;
+    lastScoreFlush.current = 0;
     setScore(0);
     setLives(5);
     setPowerUpActive(false);
