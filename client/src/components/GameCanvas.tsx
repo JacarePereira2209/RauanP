@@ -4397,7 +4397,7 @@ export default function GameCanvas() {
             </div>
 
             {/* Posto de gasolina - bottom left */}
-            <div className="absolute bottom-[4%] left-[14%] flex flex-col items-center gap-2">
+            <div className="absolute bottom-[12%] left-[14%] flex flex-col items-center gap-2">
               <button
                 disabled
                 data-testid="button-world2-posto"
