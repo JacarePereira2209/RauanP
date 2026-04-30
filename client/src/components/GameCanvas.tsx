@@ -4362,6 +4362,61 @@ export default function GameCanvas() {
               <div className="text-purple-200 font-display text-2xl uppercase tracking-widest text-center">Em breve</div>
               <div className="text-white font-display text-4xl text-center mt-1">MUNDO 2</div>
             </div>
+
+            {/* Pizzaria / Mercearia - top left */}
+            <div className="absolute top-[22%] left-[14%] flex flex-col items-center gap-2">
+              <button
+                disabled
+                data-testid="button-world2-pizzaria"
+                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
+              >
+                🔒 PIZZARIA
+              </button>
+            </div>
+
+            {/* Desajustados Kare - top right */}
+            <div className="absolute top-[22%] right-[14%] flex flex-col items-center gap-2">
+              <button
+                disabled
+                data-testid="button-world2-kare"
+                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
+              >
+                🔒 DESAJUSTADOS KARE
+              </button>
+            </div>
+
+            {/* Belvedere - center */}
+            <div className="absolute top-[44%] left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+              <button
+                disabled
+                data-testid="button-world2-belvedere"
+                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
+              >
+                🔒 BELVEDERE
+              </button>
+            </div>
+
+            {/* Posto de gasolina - bottom left */}
+            <div className="absolute bottom-[18%] left-[14%] flex flex-col items-center gap-2">
+              <button
+                disabled
+                data-testid="button-world2-posto"
+                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
+              >
+                🔒 POSTO
+              </button>
+            </div>
+
+            {/* Ponto de ônibus - bottom right */}
+            <div className="absolute bottom-[18%] right-[14%] flex flex-col items-center gap-2">
+              <button
+                disabled
+                data-testid="button-world2-ponto"
+                className="font-display text-3xl px-10 py-7 rounded-full border-4 uppercase tracking-widest bg-purple-700 text-white border-purple-950 opacity-90 cursor-not-allowed shadow-[0_8px_0_rgb(59,7,100),0_0_30px_rgba(168,85,247,0.5)]"
+              >
+                🔒 PONTO
+              </button>
+            </div>
           </div>
         </div>
       )}
