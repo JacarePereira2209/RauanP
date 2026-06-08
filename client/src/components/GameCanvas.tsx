@@ -4046,7 +4046,7 @@ export default function GameCanvas() {
             <button
               data-testid="button-play"
               onClick={() => setGameState('MAP')}
-              className="bg-blue-600 hover:bg-blue-500 text-white font-display text-6xl px-16 py-8 rounded-full border-4 border-blue-900 shadow-[0_8px_0_rgb(30,58,138),0_0_30px_rgba(59,130,246,0.6)] hover:shadow-[0_4px_0_rgb(30,58,138),0_0_50px_rgba(59,130,246,0.8)] hover:translate-y-[4px] transition-all duration-150 uppercase tracking-widest"
+              className="bg-blue-800 hover:bg-blue-700 text-white font-display text-6xl px-16 py-8 rounded-full border-4 border-blue-950 shadow-[0_8px_0_rgb(23,37,84),0_0_30px_rgba(30,64,175,0.6)] hover:shadow-[0_4px_0_rgb(23,37,84),0_0_50px_rgba(30,64,175,0.8)] hover:translate-y-[4px] transition-all duration-150 uppercase tracking-widest"
             >
               JOGAR
             </button>
@@ -4059,7 +4059,7 @@ export default function GameCanvas() {
                 onClick={() => setShowMenuAchievements(true)}
                 className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
               >
-                <div className="w-20 h-20 rounded-2xl bg-blue-600/90 border-4 border-blue-300 shadow-[0_6px_0_rgba(30,58,138,0.9)] group-hover:shadow-[0_3px_0_rgba(30,58,138,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
+                <div className="w-20 h-20 rounded-2xl bg-blue-800/90 border-4 border-blue-600 shadow-[0_6px_0_rgba(23,37,84,0.9)] group-hover:shadow-[0_3px_0_rgba(23,37,84,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
                   <span className="text-4xl">🎖️</span>
                 </div>
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CONQUISTAS</span>
@@ -4071,7 +4071,7 @@ export default function GameCanvas() {
                 onClick={() => setShowMenuSettings(true)}
                 className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
               >
-                <div className="w-20 h-20 rounded-2xl bg-blue-600/90 border-4 border-blue-300 shadow-[0_6px_0_rgba(30,58,138,0.9)] group-hover:shadow-[0_3px_0_rgba(30,58,138,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
+                <div className="w-20 h-20 rounded-2xl bg-blue-800/90 border-4 border-blue-600 shadow-[0_6px_0_rgba(23,37,84,0.9)] group-hover:shadow-[0_3px_0_rgba(23,37,84,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
                   <span className="text-4xl">⚙️</span>
                 </div>
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CONFIG</span>
@@ -4083,7 +4083,7 @@ export default function GameCanvas() {
                 onClick={() => setShowMenuChangelog(true)}
                 className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
               >
-                <div className="w-20 h-20 rounded-2xl bg-blue-600/90 border-4 border-blue-300 shadow-[0_6px_0_rgba(30,58,138,0.9)] group-hover:shadow-[0_3px_0_rgba(30,58,138,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
+                <div className="w-20 h-20 rounded-2xl bg-blue-800/90 border-4 border-blue-600 shadow-[0_6px_0_rgba(23,37,84,0.9)] group-hover:shadow-[0_3px_0_rgba(23,37,84,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
                   <span className="text-4xl">📝</span>
                 </div>
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CHANGELOG</span>
@@ -4095,7 +4095,7 @@ export default function GameCanvas() {
                 onClick={() => setShowMenuCredits(true)}
                 className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
               >
-                <div className="w-20 h-20 rounded-2xl bg-blue-600/90 border-4 border-blue-300 shadow-[0_6px_0_rgba(30,58,138,0.9)] group-hover:shadow-[0_3px_0_rgba(30,58,138,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
+                <div className="w-20 h-20 rounded-2xl bg-blue-800/90 border-4 border-blue-600 shadow-[0_6px_0_rgba(23,37,84,0.9)] group-hover:shadow-[0_3px_0_rgba(23,37,84,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
                   <span className="text-4xl">📜</span>
                 </div>
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CRÉDITOS</span>
