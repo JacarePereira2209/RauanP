@@ -4101,6 +4101,18 @@ export default function GameCanvas() {
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CRÉDITOS</span>
               </button>
 
+              {/* Skins (placeholder) */}
+              <button
+                data-testid="button-skins"
+                onClick={() => {}}
+                className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
+              >
+                <div className="w-20 h-20 rounded-2xl bg-blue-800/90 border-4 border-blue-600 shadow-[0_6px_0_rgba(23,37,84,0.9)] group-hover:shadow-[0_3px_0_rgba(23,37,84,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
+                  <span className="text-4xl">👔</span>
+                </div>
+                <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">SKINS</span>
+              </button>
+
               {/* World 2 Preview */}
               <button
                 data-testid="button-world2-preview"
