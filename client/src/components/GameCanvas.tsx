@@ -69,6 +69,7 @@ import laserShotSoundSrc from "@assets/roblox-laser-gun_1769739126230.mp3";
 import defaultShotSoundSrc from "@assets/064-laser-thum_hYpSdXS_1769739903541.mp3";
 import cheerSoundSrc from "@assets/cheer_1777503867368.wav";
 import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_1777513445848.png";
+import menuBgImgSrc from "@assets/3971e4ca-40dc-44bb-9440-9aa9fad5e2c5_1780940042107.png";
 import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_1777518614601.png";
 import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
 import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
@@ -4032,8 +4033,8 @@ export default function GameCanvas() {
           {/* Background Layer */}
           <div className="absolute inset-0 bg-black" />
           <img 
-            src="/assets/menu_bg.png" 
-            className="absolute inset-0 w-full h-full object-contain" 
+            src={menuBgImgSrc} 
+            className="absolute inset-0 w-full h-full object-cover" 
             alt="Menu Background"
           />
           {/* Dark overlay for readability */}
