@@ -72,6 +72,7 @@ import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_177751
 import menuBgImgSrc from "@assets/3971e4ca-40dc-44bb-9440-9aa9fad5e2c5_1780940042107.png";
 import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_1777518614601.png";
 import postoNightBgImgSrc from "@assets/image_1781220050768.png";
+import postoNightMusicSrc from "@assets/power-outage-sound-effect_1781220742322.mp3";
 import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
 import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
 import postoMusicSrc from "@assets/Esqueletinho_Lucão_1777518606413.mp3";
@@ -560,6 +561,8 @@ export default function GameCanvas() {
   const postoStartTimeRef = useRef<number>(0);
   const postoIsNightRef = useRef<boolean>(false);
   const postoNightFadeRef = useRef<number>(0);
+  const postoNightMusicRef = useRef<HTMLAudioElement | null>(null);
+  const postoNightMusicActiveRef = useRef<boolean>(false);
   const esticaVeiaEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaCharNightRef = useRef<HTMLImageElement>(new Image());
   const repolhoFishImgRef = useRef<HTMLImageElement>(new Image());
@@ -1458,6 +1461,33 @@ export default function GameCanvas() {
             nightAlpha = 1 - Math.min(timeInMinute / fadeDuration, 1);
           } else {
             nightAlpha = 0;
+          }
+          // Music switch when night fully arrives or day returns
+          if (nightAlpha >= 1 && !postoNightMusicActiveRef.current) {
+            postoNightMusicActiveRef.current = true;
+            // Fade out day music
+            const dayMusic = audioRef.current;
+            if (dayMusic && !dayMusic.paused) {
+              fadeAudio(dayMusic, 0, 800, () => { try { dayMusic.pause(); } catch {} });
+            }
+            // Start night music
+            const nm = new Audio(postoNightMusicSrc);
+            nm.loop = true;
+            nm.muted = musicMuted;
+            nm.volume = 0;
+            nm.play().then(() => fadeAudio(nm, 0, 1, 800)).catch(() => {});
+            postoNightMusicRef.current = nm;
+          } else if (nightAlpha <= 0 && postoNightMusicActiveRef.current) {
+            postoNightMusicActiveRef.current = false;
+            // Stop night music
+            const nm = postoNightMusicRef.current;
+            if (nm) { fadeAudio(nm, 0, 500, () => { try { nm.pause(); nm.currentTime = 0; } catch {} }); }
+            // Resume day music
+            const dayMusic = audioRef.current;
+            if (dayMusic && dayMusic.paused) {
+              dayMusic.volume = 0;
+              dayMusic.play().then(() => fadeAudio(dayMusic, 0, 1, 800)).catch(() => {});
+            }
           }
           ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
           if (nightAlpha > 0) {
