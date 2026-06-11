@@ -4052,7 +4052,7 @@ export default function GameCanvas() {
           <div className="absolute inset-0 bg-black" />
           <img 
             src={menuBgImgSrc} 
-            className="absolute inset-0 w-full h-full object-cover animate-in fade-in duration-[1500ms]" 
+            className="absolute inset-0 w-full h-full object-cover" 
             alt="Menu Background"
           />
           {/* Dark overlay for readability */}
