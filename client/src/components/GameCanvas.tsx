@@ -165,6 +165,17 @@ const LEVEL_LABELS: Record<Level, string> = {
 
 const PROGRESS_STORAGE_KEY = 'sotoboss_progress_v1';
 
+const SKINS: { id: string; name: string; emoji: string; filter: string; color: string }[] = [
+  { id: 'default',  name: 'Padrão',    emoji: '🐊', filter: 'none',                                                        color: 'bg-green-700'  },
+  { id: 'vermelho', name: 'Vermelho',   emoji: '🔴', filter: 'hue-rotate(340deg) saturate(200%)',                           color: 'bg-red-700'    },
+  { id: 'dourado',  name: 'Dourado',    emoji: '🌟', filter: 'sepia(80%) saturate(250%) hue-rotate(5deg) brightness(115%)', color: 'bg-yellow-600' },
+  { id: 'roxo',     name: 'Roxo',       emoji: '💜', filter: 'hue-rotate(250deg) saturate(200%)',                           color: 'bg-purple-700' },
+  { id: 'ciano',    name: 'Ciano',      emoji: '🩵', filter: 'hue-rotate(170deg) saturate(180%)',                           color: 'bg-cyan-600'   },
+  { id: 'rosa',     name: 'Rosa',       emoji: '🌸', filter: 'hue-rotate(300deg) saturate(250%) brightness(115%)',          color: 'bg-pink-600'   },
+  { id: 'noturno',  name: 'Noturno',    emoji: '🌑', filter: 'brightness(45%) saturate(60%)',                               color: 'bg-slate-700'  },
+  { id: 'dourado2', name: 'Esmeralda',  emoji: '💚', filter: 'hue-rotate(90deg) saturate(250%) brightness(110%)',           color: 'bg-emerald-600'},
+];
+
 interface DonkeyAnimation {
   x: number;
   y: number;
@@ -332,10 +343,15 @@ export default function GameCanvas() {
     const [showMenuAchievements, setShowMenuAchievements] = useState(false);
     const [showMenuCredits, setShowMenuCredits] = useState(false);
     const [showMenuChangelog, setShowMenuChangelog] = useState(false);
+    const [showMenuSkins, setShowMenuSkins] = useState(false);
+    const [selectedSkin, setSelectedSkin] = useState<string>(() => {
+      try { return localStorage.getItem('selectedSkin') || 'default'; } catch { return 'default'; }
+    });
     const [showMenuLeaderboard, setShowMenuLeaderboard] = useState(false);
     const [musicMuted, setMusicMuted] = useState(() => localStorage.getItem('musicMuted') === 'true');
     const [sfxMuted, setSfxMuted] = useState(() => localStorage.getItem('sfxMuted') === 'true');
     const sfxMutedRef = useRef(localStorage.getItem('sfxMuted') === 'true');
+    const selectedSkinRef = useRef<string>(localStorage.getItem('selectedSkin') || 'default');
     const [highScores] = useState<{level: string; score: number}[]>(() => {
       try {
         return JSON.parse(localStorage.getItem('highScores') || '[]');
@@ -3178,7 +3194,10 @@ export default function GameCanvas() {
 
       // Draw Player
       if (assetsLoaded.current) {
+        const skinFilter = SKINS.find(s => s.id === selectedSkinRef.current)?.filter ?? 'none';
+        if (skinFilter !== 'none') ctx.filter = skinFilter;
         ctx.drawImage(playerRef.current, playerState.current.x, playerState.current.y, playerState.current.width, playerState.current.height);
+        ctx.filter = 'none';
         if (powerUpActive || explosionActive) {
           ctx.strokeStyle = explosionActive ? '#ef4444' : '#fbbf24';
           ctx.lineWidth = 4;
@@ -4100,10 +4119,10 @@ export default function GameCanvas() {
                 <span className="text-white font-bold text-2xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] tracking-wide">CRÉDITOS</span>
               </button>
 
-              {/* Skins (placeholder) */}
+              {/* Skins */}
               <button
                 data-testid="button-skins"
-                onClick={() => {}}
+                onClick={() => setShowMenuSkins(true)}
                 className="group flex items-center gap-4 hover:scale-105 active:scale-95 transition-all duration-200"
               >
                 <div className="w-20 h-20 rounded-2xl bg-blue-800/90 border-4 border-blue-600 shadow-[0_6px_0_rgba(23,37,84,0.9)] group-hover:shadow-[0_3px_0_rgba(23,37,84,0.9)] group-hover:translate-y-[3px] transition-all flex items-center justify-center backdrop-blur-sm">
@@ -4387,6 +4406,51 @@ export default function GameCanvas() {
                 <button
                   onClick={() => setShowMenuCredits(false)}
                   className="bg-cyan-700 hover:bg-cyan-600 text-white font-bold text-2xl py-4 rounded-2xl border-b-4 border-cyan-900 transition-all active:translate-y-1 active:border-b-0"
+                >
+                  FECHAR
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ---- SKINS MODAL ---- */}
+          {showMenuSkins && (
+            <div className="absolute inset-0 flex items-center justify-center z-50 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
+              <div className="bg-slate-900 border-4 border-blue-500 rounded-3xl shadow-2xl p-10 w-[800px] max-w-full flex flex-col gap-8">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-5xl font-bold text-white tracking-widest flex items-center gap-3">👔 SKINS</h2>
+                  <button onClick={() => setShowMenuSkins(false)} className="text-white/60 hover:text-white text-5xl transition-colors leading-none">✕</button>
+                </div>
+                <div className="grid grid-cols-4 gap-5">
+                  {SKINS.map(skin => {
+                    const isSelected = selectedSkin === skin.id;
+                    return (
+                      <button
+                        key={skin.id}
+                        data-testid={`button-skin-${skin.id}`}
+                        onClick={() => {
+                          setSelectedSkin(skin.id);
+                          selectedSkinRef.current = skin.id;
+                          try { localStorage.setItem('selectedSkin', skin.id); } catch {}
+                        }}
+                        className={`flex flex-col items-center gap-3 p-5 rounded-2xl border-4 transition-all duration-150 hover:scale-105 active:scale-95 ${isSelected ? 'border-blue-400 bg-blue-900/60 shadow-[0_0_20px_rgba(59,130,246,0.7)]' : 'border-slate-600 bg-slate-800/60 hover:border-slate-400'}`}
+                      >
+                        <div className={`w-16 h-16 rounded-xl ${skin.color} flex items-center justify-center text-4xl border-2 ${isSelected ? 'border-blue-300' : 'border-slate-500'}`}>
+                          {skin.emoji}
+                        </div>
+                        <span className={`font-bold text-lg ${isSelected ? 'text-blue-300' : 'text-white'}`}>{skin.name}</span>
+                        {isSelected && <span className="text-blue-400 text-sm font-bold">✔ ATIVA</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="bg-slate-800/60 rounded-2xl px-6 py-4 border border-slate-600 text-center">
+                  <span className="text-slate-300 text-xl">Skin ativa: </span>
+                  <span className="text-blue-300 font-bold text-xl">{SKINS.find(s => s.id === selectedSkin)?.name ?? 'Padrão'}</span>
+                </div>
+                <button
+                  onClick={() => setShowMenuSkins(false)}
+                  className="bg-blue-800 hover:bg-blue-700 text-white font-bold text-2xl py-4 rounded-2xl border-b-4 border-blue-950 transition-all active:translate-y-1 active:border-b-0"
                 >
                   FECHAR
                 </button>
