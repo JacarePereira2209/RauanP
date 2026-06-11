@@ -4047,7 +4047,7 @@ export default function GameCanvas() {
 
       {/* MENU OVERLAY */}
       {gameState === 'MENU' && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 animate-in fade-in duration-300">
+        <div className="absolute inset-0 flex flex-col items-center justify-center z-10 animate-in fade-in duration-[2000ms]">
           {/* Background Layer */}
           <div className="absolute inset-0 bg-black" />
           <img 
