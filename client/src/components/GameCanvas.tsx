@@ -1446,7 +1446,7 @@ export default function GameCanvas() {
           if (postoStartTimeRef.current === 0) postoStartTimeRef.current = timestamp;
           const elapsed = timestamp - postoStartTimeRef.current;
           const minuteMs = 60000;
-          const fadeDuration = 3000;
+          const fadeDuration = 1500;
           const minute = Math.floor(elapsed / minuteMs);
           const isNight = minute % 2 === 1;
           postoIsNightRef.current = isNight;
