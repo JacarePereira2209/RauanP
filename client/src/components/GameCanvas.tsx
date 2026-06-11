@@ -3949,7 +3949,9 @@ export default function GameCanvas() {
                   setShowIntroMedia(true);
                   // Force playback on user interaction
                   const playMedia = () => {
-                    welcomeMusicRef.current?.play().catch(e => console.error("Audio play failed:", e));
+                    setTimeout(() => {
+                      welcomeMusicRef.current?.play().catch(e => console.error("Audio play failed:", e));
+                    }, 200);
                     introVideoRef.current?.play().catch(e => console.error("Video play failed:", e));
                   };
                   playMedia();
