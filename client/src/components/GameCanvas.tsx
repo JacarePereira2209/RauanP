@@ -71,6 +71,7 @@ import cheerSoundSrc from "@assets/cheer_1777503867368.wav";
 import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_1777513445848.png";
 import menuBgImgSrc from "@assets/3971e4ca-40dc-44bb-9440-9aa9fad5e2c5_1780940042107.png";
 import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_1777518614601.png";
+import postoNightBgImgSrc from "@assets/image_1781220050768.png";
 import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
 import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
 import postoMusicSrc from "@assets/Esqueletinho_Lucão_1777518606413.mp3";
@@ -558,6 +559,7 @@ export default function GameCanvas() {
   const esticaVeiaIsNightRef = useRef<boolean>(false);
   const postoStartTimeRef = useRef<number>(0);
   const postoIsNightRef = useRef<boolean>(false);
+  const postoNightFadeRef = useRef<number>(0);
   const esticaVeiaEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaCharNightRef = useRef<HTMLImageElement>(new Image());
   const repolhoFishImgRef = useRef<HTMLImageElement>(new Image());
@@ -587,6 +589,7 @@ export default function GameCanvas() {
   const esticaVeiaBgRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaEnemyRef = useRef<HTMLImageElement>(new Image());
   const postoBgRef = useRef<HTMLImageElement>(new Image());
+  const postoNightBgRef = useRef<HTMLImageElement>(new Image());
   const postoEnemyRef = useRef<HTMLImageElement>(new Image());
   const postoEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const menuBgRef = useRef<HTMLImageElement>(new Image());
@@ -900,7 +903,7 @@ export default function GameCanvas() {
     number6BoostRef.current.src = number6BoostImgSrc;
 
     let loadedCount = 0;
-    const totalAssets = 27 + 1 + 18 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 1 + 2 + 3; // added troll popups count properly + 1 for trollItemImgSrc + 1 for bread text + 9 more powerup texts + 1 for paperBall + 1 for paraNightBg + 1 for repolhoFishImg + 1 for esticaVeiaNightBg + 2 for estica veia night enemy/char + 3 for posto bg/day enemy/night enemy
+    const totalAssets = 27 + 1 + 18 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 1 + 2 + 3 + 1; // +1 for postoNightBg
 
     const onLoad = () => {
       loadedCount++;
@@ -957,6 +960,8 @@ export default function GameCanvas() {
     esticaVeiaNightBgRef.current.onload = onLoad;
     postoBgRef.current.src = postoBgImgSrc;
     postoBgRef.current.onload = onLoad;
+    postoNightBgRef.current.src = postoNightBgImgSrc;
+    postoNightBgRef.current.onload = onLoad;
     postoEnemyRef.current.src = postoEnemyImgSrc;
     postoEnemyRef.current.onload = onLoad;
     postoEnemyNightRef.current.src = postoEnemyNightImgSrc;
@@ -1441,14 +1446,25 @@ export default function GameCanvas() {
           if (postoStartTimeRef.current === 0) postoStartTimeRef.current = timestamp;
           const elapsed = timestamp - postoStartTimeRef.current;
           const minuteMs = 60000;
+          const fadeDuration = 3000;
           const minute = Math.floor(elapsed / minuteMs);
           const isNight = minute % 2 === 1;
           postoIsNightRef.current = isNight;
-          ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
+          const timeInMinute = elapsed % minuteMs;
+          let nightAlpha: number;
           if (isNight) {
+            nightAlpha = Math.min(timeInMinute / fadeDuration, 1);
+          } else if (minute > 0) {
+            nightAlpha = 1 - Math.min(timeInMinute / fadeDuration, 1);
+          } else {
+            nightAlpha = 0;
+          }
+          ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
+          if (nightAlpha > 0) {
             ctx.save();
-            ctx.fillStyle = 'rgba(0,0,30,0.45)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalAlpha = nightAlpha;
+            ctx.drawImage(postoNightBgRef.current, 0, 0, canvas.width, canvas.height);
+            ctx.globalAlpha = 1;
             ctx.restore();
           }
         } else {
