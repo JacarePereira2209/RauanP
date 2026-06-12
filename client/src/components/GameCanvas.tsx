@@ -1472,10 +1472,10 @@ export default function GameCanvas() {
             }
             // Start night music
             const nm = new Audio(postoNightMusicSrc);
-            nm.loop = true;
+            nm.loop = false;
             nm.muted = musicMuted;
             nm.volume = 0;
-            nm.play().then(() => fadeAudio(nm, 1, 800)).catch(() => {});
+            nm.play().then(() => fadeAudio(nm, 1.5, 800)).catch(() => {});
             postoNightMusicRef.current = nm;
           } else if (nightAlpha <= 0 && postoNightMusicActiveRef.current) {
             postoNightMusicActiveRef.current = false;
