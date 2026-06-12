@@ -4029,21 +4029,46 @@ export default function GameCanvas() {
               </div>
             </div>
           ) : (
-            <video
-              ref={introVideoRef}
-              src="/intro/intro.mp4"
-              className="w-full h-full object-contain"
-              autoPlay
-              muted={false}
-              playsInline
-              preload="auto"
-              onCanPlayThrough={() => {
-                setVideoLoaded(true);
-                introVideoRef.current?.play().catch(e => console.error("Video onCanPlayThrough failed:", e));
-              }}
-              onEnded={() => setGameState('MENU')}
-              onError={(e) => console.error("Video error event:", e)}
-            />
+            <div className="relative w-full h-full">
+              <video
+                ref={introVideoRef}
+                src="/intro/intro.mp4"
+                className="w-full h-full object-contain"
+                autoPlay
+                muted={false}
+                playsInline
+                preload="auto"
+                onCanPlayThrough={() => {
+                  setVideoLoaded(true);
+                  introVideoRef.current?.play().catch(() => {});
+                }}
+                onEnded={() => setGameState('MENU')}
+                onError={() => setGameState('MENU')}
+                onWaiting={() => {
+                  // Buffering: try to nudge playback after short delay
+                  const v = introVideoRef.current;
+                  if (!v) return;
+                  setTimeout(() => {
+                    if (v.paused && v.readyState >= 2) v.play().catch(() => {});
+                    else if (v.paused) { v.currentTime += 0.1; v.play().catch(() => {}); }
+                  }, 1500);
+                }}
+                onStalled={() => {
+                  const v = introVideoRef.current;
+                  if (!v) return;
+                  setTimeout(() => {
+                    if (v.paused) v.play().catch(() => {});
+                  }, 2000);
+                }}
+              />
+              {/* Click anywhere to skip */}
+              <div
+                className="absolute inset-0 cursor-pointer flex items-end justify-center pb-6"
+                onClick={() => setGameState('MENU')}
+              >
+                <span className="text-white/30 text-sm select-none">clique para pular</span>
+              </div>
+            </div>
           )}
         </div>
       )}
