@@ -4116,6 +4116,9 @@ export default function GameCanvas() {
         </div>
       )}
 
+      {/* Preload menu background so it's ready before MENU state */}
+      <img src={menuBgImgSrc} alt="" aria-hidden fetchPriority="high" decoding="async" className="hidden" />
+
       {/* MENU OVERLAY */}
       {gameState === 'MENU' && (
         <div className="absolute inset-0 flex flex-col items-center justify-center z-10 animate-in fade-in duration-[2000ms]">
