@@ -1542,7 +1542,7 @@ export default function GameCanvas() {
                 postoRedFlashActiveRef.current = true;
                 // starts after a small random delay inside the blackout (2-10s in)
                 postoRedFlashStartRef.current = timestamp + 2000 + Math.random() * 8000;
-                postoRedFlashDurationRef.current = 4000 + Math.random() * 5000; // 4-9s
+                postoRedFlashDurationRef.current = 10000; // 10s
               }
             }
             // Draw red flash on top
