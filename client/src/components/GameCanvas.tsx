@@ -74,6 +74,7 @@ import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_17
 import postoNightBgImgSrc from "@assets/image_1781220050768.png";
 import postoNightBg2ImgSrc from "@assets/cb85334d-a120-4867-ae1f-c556def5f89f_1781311214381.png";
 import postoNightMusicSrc from "@assets/power-outage-sound-effect_1781220742322.mp3";
+import postoRedFlashAudioSrc from "@assets/0612_1781312750051.MP3";
 import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
 import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
 import postoMusicSrc from "@assets/Esqueletinho_Lucão_1777518606413.mp3";
@@ -604,6 +605,7 @@ export default function GameCanvas() {
   const postoRedFlashStartRef = useRef<number>(0);
   const postoRedFlashDurationRef = useRef<number>(0);
   const postoRedFlashTriggeredRef = useRef<boolean>(false); // reset each blackout
+  const postoRedFlashAudioPlayedRef = useRef<boolean>(false); // so we play only once per flash
   const postoEnemyRef = useRef<HTMLImageElement>(new Image());
   const postoEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const menuBgRef = useRef<HTMLImageElement>(new Image());
@@ -1477,6 +1479,7 @@ export default function GameCanvas() {
             postoNextNightTimeRef.current = -1;
             postoRedFlashTriggeredRef.current = false; // reset per blackout
             postoRedFlashActiveRef.current = false;
+            postoRedFlashAudioPlayedRef.current = false;
           }
           // End blackout after 30s
           if (postoNightStartRef.current > 0 && timestamp - postoNightStartRef.current >= nightDuration) {
@@ -1552,6 +1555,14 @@ export default function GameCanvas() {
               if (fElapsed >= postoRedFlashDurationRef.current) {
                 postoRedFlashActiveRef.current = false;
               } else {
+                // Play audio once, immediately, no fade, no loop
+                if (!postoRedFlashAudioPlayedRef.current) {
+                  postoRedFlashAudioPlayedRef.current = true;
+                  const rfAudio = new Audio(postoRedFlashAudioSrc);
+                  rfAudio.loop = false;
+                  rfAudio.volume = 1;
+                  rfAudio.play().catch(() => {});
+                }
                 let fa = 1;
                 if (fElapsed < flashFade) fa = fElapsed / flashFade;
                 else if (fElapsed > postoRedFlashDurationRef.current - flashFade) fa = (postoRedFlashDurationRef.current - fElapsed) / flashFade;
