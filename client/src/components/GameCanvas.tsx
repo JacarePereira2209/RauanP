@@ -72,6 +72,7 @@ import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_177751
 import menuBgImgSrc from "@assets/3971e4ca-40dc-44bb-9440-9aa9fad5e2c5_1780940042107.png";
 import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_1777518614601.png";
 import postoNightBgImgSrc from "@assets/image_1781220050768.png";
+import postoNightBg2ImgSrc from "@assets/cb85334d-a120-4867-ae1f-c556def5f89f_1781311214381.png";
 import postoNightMusicSrc from "@assets/power-outage-sound-effect_1781220742322.mp3";
 import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
 import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
@@ -597,6 +598,8 @@ export default function GameCanvas() {
   const esticaVeiaEnemyRef = useRef<HTMLImageElement>(new Image());
   const postoBgRef = useRef<HTMLImageElement>(new Image());
   const postoNightBgRef = useRef<HTMLImageElement>(new Image());
+  const postoNightBg2Ref = useRef<HTMLImageElement>(new Image());
+  const postoSelectedNightBgRef = useRef<HTMLImageElement | null>(null);
   const postoEnemyRef = useRef<HTMLImageElement>(new Image());
   const postoEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const menuBgRef = useRef<HTMLImageElement>(new Image());
@@ -910,7 +913,7 @@ export default function GameCanvas() {
     number6BoostRef.current.src = number6BoostImgSrc;
 
     let loadedCount = 0;
-    const totalAssets = 27 + 1 + 18 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 1 + 2 + 3 + 1; // +1 for postoNightBg
+    const totalAssets = 27 + 1 + 18 + 1 + 1 + 1 + 9 + 1 + 1 + 1 + 1 + 2 + 3 + 1 + 1; // +1 for postoNightBg2
 
     const onLoad = () => {
       loadedCount++;
@@ -969,6 +972,8 @@ export default function GameCanvas() {
     postoBgRef.current.onload = onLoad;
     postoNightBgRef.current.src = postoNightBgImgSrc;
     postoNightBgRef.current.onload = onLoad;
+    postoNightBg2Ref.current.src = postoNightBg2ImgSrc;
+    postoNightBg2Ref.current.onload = onLoad;
     postoEnemyRef.current.src = postoEnemyImgSrc;
     postoEnemyRef.current.onload = onLoad;
     postoEnemyNightRef.current.src = postoEnemyNightImgSrc;
@@ -1462,10 +1467,11 @@ export default function GameCanvas() {
           if (postoNightStartRef.current === 0 && postoNextNightTimeRef.current === -1 && timestamp >= postoNightCooldownEndRef.current) {
             postoNextNightTimeRef.current = timestamp + Math.random() * 10000; // up to 10s random delay
           }
-          // Trigger blackout
+          // Trigger blackout — pick a random night bg
           if (postoNightStartRef.current === 0 && postoNextNightTimeRef.current > 0 && timestamp >= postoNextNightTimeRef.current) {
             postoNightStartRef.current = timestamp;
             postoNextNightTimeRef.current = -1;
+            postoSelectedNightBgRef.current = Math.random() < 0.5 ? postoNightBgRef.current : postoNightBg2Ref.current;
           }
           // End blackout after 30s
           if (postoNightStartRef.current > 0 && timestamp - postoNightStartRef.current >= nightDuration) {
@@ -1517,10 +1523,10 @@ export default function GameCanvas() {
             }
           }
           ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
-          if (nightAlpha > 0) {
+          if (nightAlpha > 0 && postoSelectedNightBgRef.current) {
             ctx.save();
             ctx.globalAlpha = nightAlpha;
-            ctx.drawImage(postoNightBgRef.current, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(postoSelectedNightBgRef.current, 0, 0, canvas.width, canvas.height);
             ctx.globalAlpha = 1;
             ctx.restore();
           }
