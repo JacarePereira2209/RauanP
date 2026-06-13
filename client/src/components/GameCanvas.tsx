@@ -563,6 +563,10 @@ export default function GameCanvas() {
   const postoNightFadeRef = useRef<number>(0);
   const postoNightMusicRef = useRef<HTMLAudioElement | null>(null);
   const postoNightMusicActiveRef = useRef<boolean>(false);
+  // Random blackout system
+  const postoNightStartRef = useRef<number>(0);       // timestamp when current blackout started (0 = none)
+  const postoNextNightTimeRef = useRef<number>(-1);   // timestamp when next blackout triggers (-1 = needs scheduling)
+  const postoNightCooldownEndRef = useRef<number>(0); // timestamp when cooldown expires
   const esticaVeiaEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaCharNightRef = useRef<HTMLImageElement>(new Image());
   const repolhoFishImgRef = useRef<HTMLImageElement>(new Image());
@@ -1446,19 +1450,42 @@ export default function GameCanvas() {
         } else if (currentLevel === 'AMOR_DE_POSTO') {
           paraStartTimeRef.current = 0;
           esticaVeiaStartTimeRef.current = 0;
-          if (postoStartTimeRef.current === 0) postoStartTimeRef.current = timestamp;
-          const elapsed = timestamp - postoStartTimeRef.current;
-          const minuteMs = 60000;
+          if (postoStartTimeRef.current === 0) {
+            postoStartTimeRef.current = timestamp;
+            // Schedule first blackout randomly between 10–30s from start
+            postoNextNightTimeRef.current = timestamp + 10000 + Math.random() * 20000;
+          }
           const fadeDuration = 1500;
-          const minute = Math.floor(elapsed / minuteMs);
-          const isNight = minute % 2 === 1;
+          const nightDuration = 30000;
+          const cooldown = 20000;
+          // Schedule next blackout if needed (cooldown passed and none pending)
+          if (postoNightStartRef.current === 0 && postoNextNightTimeRef.current === -1 && timestamp >= postoNightCooldownEndRef.current) {
+            postoNextNightTimeRef.current = timestamp + Math.random() * 10000; // up to 10s random delay
+          }
+          // Trigger blackout
+          if (postoNightStartRef.current === 0 && postoNextNightTimeRef.current > 0 && timestamp >= postoNextNightTimeRef.current) {
+            postoNightStartRef.current = timestamp;
+            postoNextNightTimeRef.current = -1;
+          }
+          // End blackout after 30s
+          if (postoNightStartRef.current > 0 && timestamp - postoNightStartRef.current >= nightDuration) {
+            postoNightStartRef.current = 0;
+            postoNightCooldownEndRef.current = timestamp + cooldown;
+            postoNextNightTimeRef.current = -1;
+          }
+          const isNight = postoNightStartRef.current > 0;
           postoIsNightRef.current = isNight;
-          const timeInMinute = elapsed % minuteMs;
+          const nightElapsed = isNight ? timestamp - postoNightStartRef.current : 0;
           let nightAlpha: number;
           if (isNight) {
-            nightAlpha = Math.min(timeInMinute / fadeDuration, 1);
-          } else if (minute > 0) {
-            nightAlpha = 1 - Math.min(timeInMinute / fadeDuration, 1);
+            if (nightElapsed < fadeDuration) {
+              nightAlpha = nightElapsed / fadeDuration;
+            } else if (nightElapsed > nightDuration - fadeDuration) {
+              nightAlpha = (nightDuration - nightElapsed) / fadeDuration;
+            } else {
+              nightAlpha = 1;
+            }
+            nightAlpha = Math.max(0, Math.min(1, nightAlpha));
           } else {
             nightAlpha = 0;
           }
@@ -1501,6 +1528,9 @@ export default function GameCanvas() {
           paraStartTimeRef.current = 0;
           esticaVeiaStartTimeRef.current = 0;
           postoStartTimeRef.current = 0;
+          postoNightStartRef.current = 0;
+          postoNextNightTimeRef.current = -1;
+          postoNightCooldownEndRef.current = 0;
           ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
         }
 
@@ -4120,7 +4150,7 @@ export default function GameCanvas() {
       )}
 
       {/* Preload menu background so it's ready before MENU state */}
-      <img src={menuBgImgSrc} alt="" aria-hidden fetchPriority="high" decoding="async" className="hidden" />
+      <img src={menuBgImgSrc} alt="" aria-hidden className="hidden" />
 
       {/* MENU OVERLAY */}
       {gameState === 'MENU' && (
