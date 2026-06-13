@@ -599,7 +599,11 @@ export default function GameCanvas() {
   const postoBgRef = useRef<HTMLImageElement>(new Image());
   const postoNightBgRef = useRef<HTMLImageElement>(new Image());
   const postoNightBg2Ref = useRef<HTMLImageElement>(new Image());
-  const postoSelectedNightBgRef = useRef<HTMLImageElement | null>(null);
+  // Red-light flash system (appears on top of the blackout occasionally)
+  const postoRedFlashActiveRef = useRef<boolean>(false);
+  const postoRedFlashStartRef = useRef<number>(0);
+  const postoRedFlashDurationRef = useRef<number>(0);
+  const postoRedFlashTriggeredRef = useRef<boolean>(false); // reset each blackout
   const postoEnemyRef = useRef<HTMLImageElement>(new Image());
   const postoEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const menuBgRef = useRef<HTMLImageElement>(new Image());
@@ -1467,11 +1471,12 @@ export default function GameCanvas() {
           if (postoNightStartRef.current === 0 && postoNextNightTimeRef.current === -1 && timestamp >= postoNightCooldownEndRef.current) {
             postoNextNightTimeRef.current = timestamp + Math.random() * 10000; // up to 10s random delay
           }
-          // Trigger blackout — pick a random night bg
+          // Trigger blackout
           if (postoNightStartRef.current === 0 && postoNextNightTimeRef.current > 0 && timestamp >= postoNextNightTimeRef.current) {
             postoNightStartRef.current = timestamp;
             postoNextNightTimeRef.current = -1;
-            postoSelectedNightBgRef.current = Math.random() < 0.5 ? postoNightBgRef.current : postoNightBg2Ref.current;
+            postoRedFlashTriggeredRef.current = false; // reset per blackout
+            postoRedFlashActiveRef.current = false;
           }
           // End blackout after 30s
           if (postoNightStartRef.current > 0 && timestamp - postoNightStartRef.current >= nightDuration) {
@@ -1523,12 +1528,40 @@ export default function GameCanvas() {
             }
           }
           ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
-          if (nightAlpha > 0 && postoSelectedNightBgRef.current) {
+          if (nightAlpha > 0) {
             ctx.save();
             ctx.globalAlpha = nightAlpha;
-            ctx.drawImage(postoSelectedNightBgRef.current, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(postoNightBgRef.current, 0, 0, canvas.width, canvas.height);
             ctx.globalAlpha = 1;
             ctx.restore();
+
+            // Red-light flash: 30% chance, triggers once per blackout when fully dark
+            if (nightAlpha >= 1 && !postoRedFlashTriggeredRef.current) {
+              postoRedFlashTriggeredRef.current = true;
+              if (Math.random() < 0.3) {
+                postoRedFlashActiveRef.current = true;
+                // starts after a small random delay inside the blackout (2-10s in)
+                postoRedFlashStartRef.current = timestamp + 2000 + Math.random() * 8000;
+                postoRedFlashDurationRef.current = 4000 + Math.random() * 5000; // 4-9s
+              }
+            }
+            // Draw red flash on top
+            if (postoRedFlashActiveRef.current && timestamp >= postoRedFlashStartRef.current) {
+              const flashFade = 1000;
+              const fElapsed = timestamp - postoRedFlashStartRef.current;
+              if (fElapsed >= postoRedFlashDurationRef.current) {
+                postoRedFlashActiveRef.current = false;
+              } else {
+                let fa = 1;
+                if (fElapsed < flashFade) fa = fElapsed / flashFade;
+                else if (fElapsed > postoRedFlashDurationRef.current - flashFade) fa = (postoRedFlashDurationRef.current - fElapsed) / flashFade;
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, fa));
+                ctx.drawImage(postoNightBg2Ref.current, 0, 0, canvas.width, canvas.height);
+                ctx.globalAlpha = 1;
+                ctx.restore();
+              }
+            }
           }
 
         } else {
