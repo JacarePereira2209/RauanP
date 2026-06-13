@@ -567,14 +567,6 @@ export default function GameCanvas() {
   const postoNightStartRef = useRef<number>(0);
   const postoNextNightTimeRef = useRef<number>(-1);
   const postoNightCooldownEndRef = useRef<number>(0);
-  // Random rain system
-  const postoRainActiveRef = useRef<boolean>(false);
-  const postoRainAlphaRef = useRef<number>(0);
-  const postoRainStartRef = useRef<number>(0);
-  const postoRainDurationRef = useRef<number>(0);
-  const postoNextRainTimeRef = useRef<number>(-1);
-  const postoRainCooldownEndRef = useRef<number>(0);
-  const postoRainDropsRef = useRef<{x:number;y:number;len:number;speed:number}[]>([]);
   const esticaVeiaEnemyNightRef = useRef<HTMLImageElement>(new Image());
   const esticaVeiaCharNightRef = useRef<HTMLImageElement>(new Image());
   const repolhoFishImgRef = useRef<HTMLImageElement>(new Image());
@@ -1533,68 +1525,6 @@ export default function GameCanvas() {
             ctx.restore();
           }
 
-          // --- RAIN SYSTEM ---
-          const rainFade = 1500;
-          // Schedule first rain between 15-40s
-          if (postoNextRainTimeRef.current === -1 && postoStartTimeRef.current > 0 && postoRainCooldownEndRef.current === 0) {
-            postoNextRainTimeRef.current = postoStartTimeRef.current + 15000 + Math.random() * 25000;
-          }
-          // Re-schedule after cooldown
-          if (!postoRainActiveRef.current && postoNextRainTimeRef.current === -1 && timestamp >= postoRainCooldownEndRef.current && postoRainCooldownEndRef.current > 0) {
-            postoNextRainTimeRef.current = timestamp + Math.random() * 10000;
-          }
-          // Start rain
-          if (!postoRainActiveRef.current && postoNextRainTimeRef.current > 0 && timestamp >= postoNextRainTimeRef.current) {
-            postoRainActiveRef.current = true;
-            postoRainStartRef.current = timestamp;
-            postoRainDurationRef.current = 15000 + Math.random() * 20000;
-            postoNextRainTimeRef.current = -1;
-            // Init drops
-            const drops: {x:number;y:number;len:number;speed:number}[] = [];
-            for (let i = 0; i < 200; i++) {
-              drops.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, len: 10 + Math.random() * 20, speed: 8 + Math.random() * 10 });
-            }
-            postoRainDropsRef.current = drops;
-          }
-          // End rain
-          if (postoRainActiveRef.current && timestamp - postoRainStartRef.current >= postoRainDurationRef.current) {
-            postoRainActiveRef.current = false;
-            postoRainCooldownEndRef.current = timestamp + 20000 + Math.random() * 20000;
-          }
-          // Compute rain alpha (fade in/out)
-          if (postoRainActiveRef.current) {
-            const rElapsed = timestamp - postoRainStartRef.current;
-            let ra = 1;
-            if (rElapsed < rainFade) ra = rElapsed / rainFade;
-            else if (rElapsed > postoRainDurationRef.current - rainFade) ra = (postoRainDurationRef.current - rElapsed) / rainFade;
-            postoRainAlphaRef.current = Math.max(0, Math.min(1, ra));
-          } else {
-            postoRainAlphaRef.current = 0;
-          }
-          // Draw rain
-          if (postoRainAlphaRef.current > 0) {
-            const drops = postoRainDropsRef.current;
-            ctx.save();
-            ctx.globalAlpha = postoRainAlphaRef.current * 0.55;
-            ctx.strokeStyle = '#aac8ff';
-            ctx.lineWidth = 1.2;
-            for (let i = 0; i < drops.length; i++) {
-              const d = drops[i];
-              d.y += d.speed;
-              d.x -= d.speed * 0.3;
-              if (d.y > canvas.height) { d.y = -d.len; d.x = Math.random() * canvas.width; }
-              if (d.x < 0) { d.x = canvas.width; }
-              ctx.beginPath();
-              ctx.moveTo(d.x, d.y);
-              ctx.lineTo(d.x - d.len * 0.3, d.y + d.len);
-              ctx.stroke();
-            }
-            // Subtle dark-blue tint while raining
-            ctx.globalAlpha = postoRainAlphaRef.current * 0.12;
-            ctx.fillStyle = '#001030';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.restore();
-          }
         } else {
           paraStartTimeRef.current = 0;
           esticaVeiaStartTimeRef.current = 0;
@@ -1602,12 +1532,6 @@ export default function GameCanvas() {
           postoNightStartRef.current = 0;
           postoNextNightTimeRef.current = -1;
           postoNightCooldownEndRef.current = 0;
-          postoRainActiveRef.current = false;
-          postoRainAlphaRef.current = 0;
-          postoRainStartRef.current = 0;
-          postoNextRainTimeRef.current = -1;
-          postoRainCooldownEndRef.current = 0;
-          postoRainDropsRef.current = [];
           ctx.drawImage(bgImg, 0, 0, canvas.width, canvas.height);
         }
 
