@@ -1513,7 +1513,7 @@ export default function GameCanvas() {
             const dayMusic = audioRef.current;
             if (dayMusic && dayMusic.paused) {
               dayMusic.volume = 0;
-              dayMusic.play().then(() => fadeAudio(dayMusic, 1, 800)).catch(() => {});
+              dayMusic.play().then(() => fadeAudio(dayMusic, 1, 2500)).catch(() => {});
             }
           }
           ctx.drawImage(postoBgRef.current, 0, 0, canvas.width, canvas.height);
