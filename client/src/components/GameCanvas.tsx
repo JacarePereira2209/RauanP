@@ -72,7 +72,7 @@ import world2MapImgSrc from "@assets/ebd12569-2459-46b4-b80b-8935850aeaa7_177751
 import menuBgImgSrc from "@assets/3971e4ca-40dc-44bb-9440-9aa9fad5e2c5_1780940042107.png";
 import postoBgImgSrc from "@assets/ChatGPT_Image_28_de_abr._de_2026,_20_38_14_1777518614601.png";
 import postoNightBgImgSrc from "@assets/image_1781220050768.png";
-import postoNightBg2ImgSrc from "@assets/cb85334d-a120-4867-ae1f-c556def5f89f_1781311214381.png";
+import postoNightBg2ImgSrc from "@assets/image_1781311974837.png";
 import postoNightMusicSrc from "@assets/power-outage-sound-effect_1781220742322.mp3";
 import postoEnemyImgSrc from "@assets/c6b8824b-0e4f-45f6-a476-8432e02ef549-removebg-preview_1777518598970.png";
 import postoEnemyNightImgSrc from "@assets/ChatGPT_Image_29_de_abr._de_2026__23_40_02-removebg-preview_1777518598971.png";
