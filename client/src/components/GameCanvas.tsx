@@ -4064,7 +4064,10 @@ export default function GameCanvas() {
               {/* Click anywhere to skip */}
               <div
                 className="absolute inset-0 cursor-pointer flex items-end justify-center pb-6"
-                onClick={() => setGameState('MENU')}
+                onClick={() => {
+                  if (welcomeMusicRef.current) welcomeMusicRef.current.currentTime = 14.2;
+                  setGameState('MENU');
+                }}
               >
                 <span className="text-white/30 text-sm select-none">clique para pular</span>
               </div>
